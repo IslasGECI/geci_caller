@@ -30,7 +30,7 @@ geci-caller = "geci_caller.cli:cli"
 Homepage = "https://github.com/IslasGECI/geci_caller"
 
 [tool.flit.module]
-name = "cat_data_tools"
+name = "geci_caller"
 
 [[tool.mypy.overrides]]
 module = ["geci_test_tools.*"]
