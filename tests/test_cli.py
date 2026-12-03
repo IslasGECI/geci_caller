@@ -3,7 +3,6 @@ from typer.testing import CliRunner
 import geci_test_tools as gtt
 import json
 import pytest
-import warnings
 
 from geci_caller import (
     cli,
