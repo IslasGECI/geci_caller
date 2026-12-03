@@ -1,3 +1,10 @@
+from PIL import Image
+from typer.testing import CliRunner
+import geci_test_tools as gtt
+import json
+import pytest
+import warnings
+
 from geci_caller import (
     cli,
     plot_comparative_catch_curves,
@@ -10,11 +17,6 @@ from geci_caller import (
     write_probability_progress_figure,
     write_traps_posterior_summary,
 )
-import geci_test_tools as gtt
-from typer.testing import CliRunner
-import json
-from PIL import Image
-import pytest
 
 runner = CliRunner()
 
@@ -349,8 +351,6 @@ def test_write_traps_posterior_summary():
     parameters_path = "tests/data/init_traps_cameras_model.json"
     output_path = "traps_posterior_summary.json"
 
-    gtt.if_exist_remove(output_path)
-
     result = runner.invoke(
         cli,
         [
@@ -382,18 +382,19 @@ def test_write_posterior_results():
 
     gtt.if_exist_remove(output_path)
 
-    result = runner.invoke(
-        cli,
-        [
-            "write-posterior-results",
-            "--input-path",
-            input_path,
-            "--initial-parameters-path",
-            parameters_path,
-            "--output-path",
-            output_path,
-        ],
-    )
+    with pytest.warns(DeprecationWarning, match="write-posterior-results"):
+        result = runner.invoke(
+            cli,
+            [
+                "write-posterior-results",
+                "--input-path",
+                input_path,
+                "--initial-parameters-path",
+                parameters_path,
+                "--output-path",
+                output_path,
+            ],
+        )
     assert result.exit_code == 0
     gtt.assert_exist(output_path)
     assert_code_200(result)
