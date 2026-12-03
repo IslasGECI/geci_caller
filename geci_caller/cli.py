@@ -1,5 +1,9 @@
 from geci_caller import __version__
-from geci_caller.files_and_buffer_helpers import read_file_as_buffer, write_response_content
+from geci_caller.files_and_buffer_helpers import (
+    read_file_as_buffer,
+    write_response_content,
+    write_response_as_json,
+)
 
 
 import json
@@ -61,11 +65,6 @@ def write_traps_posterior_summary(
     print_status_code(response)
     write_response_as_json(output_path, response)
     return response
-
-
-def write_response_as_json(output_path, response):
-    with open(output_path, "w") as out_file:
-        json.dump(response.json(), out_file, indent=2)
 
 
 @cli.command(deprecated=True)
