@@ -1,5 +1,21 @@
 # DOCS.md
 
+### cli write-traps-and-cameras-posterior-summary --traps-path --cameras-path --initial-parameters-path --output-path
+
+Writes a traps-and-cameras posterior summary to a JSON file.
+
+Parameters:
+- `--traps-path`: Path of effort and captures from traps data.
+- `--cameras-path`: Path of effort and captures from cameras data.
+- `--initial-parameters-path`: Path of initial parameters.
+- `--output-path`: Path of output file.
+
+Returns:
+- Writes the summary to `--output-path` and exits.
+
+Errors:
+- HTTP error responses abort the command.
+
 ### cli write-posterior-results --input-path --initial-parameters-path --output-path
 
 Writes posterior results for a population model to a CSV file.
