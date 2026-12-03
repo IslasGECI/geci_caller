@@ -21,3 +21,4 @@ def test_write_response_as_json(tmp_path):
         "  ]\n"
         "}"
     )
+    gtt.if_exist_remove(output_path)
