@@ -25,3 +25,7 @@ geci-caller = "geci_caller.cli:cli"
 [[tool.mypy.overrides]]
 module = ["geci_test_tools.*"]
 ignore_missing_imports = true
+
+[tool.mutmut]
+paths_to_mutate = [ "geci_caller/" ]
+tests_dir = [ "tests/" ]
