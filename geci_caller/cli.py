@@ -76,7 +76,6 @@ def write_posterior_results(
 ):
     deprecation_message = "write-posterior-results is deprecated."
     warnings.warn(deprecation_message, DeprecationWarning, stacklevel=2)
-    typer.echo(deprecation_message, err=True)
     url = "http://islasgeci.org:200/write_eradication_bayesian_model_results"
     data_file_like = read_file_as_buffer(input_path)
     initial_parameters_file_like = read_file_as_buffer(initial_parameters_path)
