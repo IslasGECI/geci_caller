@@ -7,6 +7,7 @@ import pandas as pd
 import requests
 import typer
 import logging
+import warnings
 
 logging.basicConfig(level=logging.DEBUG)
 
@@ -67,12 +68,15 @@ def write_response_as_json(output_path, response):
         json.dump(response.json(), out_file, indent=2)
 
 
-@cli.command()
+@cli.command(deprecated=True)
 def write_posterior_results(
     input_path: str = typer.Option(help="Path of input data"),
     initial_parameters_path: str = typer.Option(help="Path of initial parameters"),
     output_path: str = typer.Option(help="Path of output file"),
 ):
+    deprecation_message = "write-posterior-results is deprecated."
+    warnings.warn(deprecation_message, DeprecationWarning, stacklevel=2)
+    typer.echo(deprecation_message, err=True)
     url = "http://islasgeci.org:200/write_eradication_bayesian_model_results"
     data_file_like = read_file_as_buffer(input_path)
     initial_parameters_file_like = read_file_as_buffer(initial_parameters_path)
