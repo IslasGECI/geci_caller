@@ -314,7 +314,6 @@ def test_write_csv_probability_entrypoint():
     gtt.if_exist_remove(output_path)
 
 
-@pytest.mark.skip(reason="This is the gold 🥇")
 def test_write_traps_and_cameras_posterior_summary():
     traps_path = "tests/data/esfuerzo_capturas_mensuales_gatos_socorro.csv"
     cameras_path = "tests/data/esfuerzo_detecciones_camaras_trampa_mensuales_gatos_socorro.csv"
