@@ -16,9 +16,26 @@ Returns:
 Errors:
 - HTTP error responses abort the command.
 
+### cli write-traps-posterior-summary --traps-path --initial-parameters-path --output-path
+
+Writes a traps posterior summary to a JSON file.
+
+Parameters:
+- `--traps-path`: Path of effort and captures from traps data.
+- `--initial-parameters-path`: Path of initial parameters.
+- `--output-path`: Path of output file.
+
+Returns:
+- Writes the summary to `--output-path` and exits.
+
+Errors:
+- HTTP error responses abort the command.
+
 ### cli write-posterior-results --input-path --initial-parameters-path --output-path
 
 Writes posterior results for a population model to a CSV file.
+
+Deprecated: planned for removal in 3.0.0.
 
 Parameters:
 - `--input-path`: Path of input data.
