@@ -39,6 +39,29 @@ def write_traps_and_cameras_posterior_summary(
     return response
 
 
+@cli.command()
+def write_traps_posterior_summary(
+    traps_path: str = typer.Option(help="Path of effort and captures from traps data"),
+    initial_parameters_path: str = typer.Option(help="Path of initial parameters"),
+    output_path: str = typer.Option(help="Path of output file"),
+):
+    url = "http://islasgeci.org:200/compute_population_summary_of_captures_and_recruitment_model_for_traps"
+    traps_file_like = read_file_as_buffer(traps_path)
+    initial_parameters_file_like = read_file_as_buffer(initial_parameters_path)
+    files = {
+        "traps_file": (traps_path, traps_file_like, "text/csv"),
+        "initial_parameters_path": (
+            initial_parameters_path,
+            initial_parameters_file_like,
+            "application/json",
+        ),
+    }
+    response = requests.post(url, files=files)
+    print_status_code(response)
+    write_response_as_json(output_path, response)
+    return response
+
+
 def write_response_as_json(output_path, response):
     with open(output_path, "w") as out_file:
         json.dump(response.json(), out_file, indent=2)
