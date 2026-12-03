@@ -396,6 +396,7 @@ def test_write_posterior_results():
             ],
         )
     assert result.exit_code == 0
+    assert "deprecated" in result.stderr.lower()
     gtt.assert_exist(output_path)
     assert_code_200(result)
     gtt.if_exist_remove(output_path)
