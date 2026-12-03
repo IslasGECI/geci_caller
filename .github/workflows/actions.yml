@@ -50,6 +50,12 @@ jobs:
       - name: Teardown services
         run: |
           docker compose down
+      - name: Create/Update tag
+        uses: rickstaa/action-create-tag@v1.5.4
+        with:
+          tag: "latest"
+          message: "Latest release"
+          force_push_tag: true
   run-mutation-testing:
     needs: [run-tests]
     runs-on: ubuntu-latest
@@ -66,7 +72,7 @@ jobs:
         docker load --input /tmp/image.tar
         docker image ls -a
     - name: Evalúa resistencia a mutaciones
-      run: docker run islasgeci/cat_data_tools:latest make mutants
+      run: docker compose run islasgeci make mutants
   deploy-image-and-package:
     needs: [run-tests]
     if: github.ref_name == 'develop'
@@ -76,12 +82,6 @@ jobs:
     steps:
     - name: Checkout repo
       uses: actions/checkout@main
-    - name: Create/Update tag
-      uses: rickstaa/action-create-tag@v1.5.4
-      with:
-        tag: "latest"
-        message: "Latest release"
-        force_push_tag: true
     - name: Download artifact
       uses: actions/download-artifact@main
       with:
