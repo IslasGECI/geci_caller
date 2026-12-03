@@ -8,6 +8,7 @@ from geci_caller import (
     plot_custom_cpue_vs_cum_captures,
     write_csv_probability,
     write_probability_progress_figure,
+    write_traps_posterior_summary,
 )
 import geci_test_tools as gtt
 from typer.testing import CliRunner
@@ -366,6 +367,12 @@ def test_write_traps_posterior_summary():
     gtt.assert_exist(output_path)
     assert_code_200(result)
     gtt.if_exist_remove(output_path)
+
+    response = write_traps_posterior_summary(traps_path, parameters_path, output_path)
+    assert (
+        "http://islasgeci.org:200/compute_population_summary_of_captures_and_recruitment_model_for_traps"
+        in response.url
+    )
 
 
 def test_write_posterior_results():
