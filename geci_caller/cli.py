@@ -16,7 +16,7 @@ cli = typer.Typer()
 @cli.command()
 def write_traps_and_cameras_posterior_summary(
     traps_path: str = typer.Option(help="Path of effort and captures from traps data"),
-    cameras_path: str = typer.Option(help="Path of effort and captures from traps input data"),
+    cameras_path: str = typer.Option(help="Path of effort and detections from cameras input data"),
     initial_parameters_path: str = typer.Option(help="Path of initial parameters"),
     output_path: str = typer.Option(help="Path of output file"),
 ):
@@ -35,9 +35,13 @@ def write_traps_and_cameras_posterior_summary(
     }
     response = requests.post(url, files=files)
     print_status_code(response)
+    write_response_as_json(output_path, response)
+    return response
+
+
+def write_response_as_json(output_path, response):
     with open(output_path, "w") as out_file:
         json.dump(response.json(), out_file, indent=2)
-    return response
 
 
 @cli.command()
@@ -113,8 +117,7 @@ def write_bootstrap_progress_intervals(
     }
     data = {"bootstrapping_number": bootstrapping_number}
     response = requests.post(url, files=files, data=data)
-    with open(output_path, "w") as out_file:
-        json.dump(response.json(), out_file, indent=2)
+    write_response_as_json(output_path, response)
     print_status_code(response)
     return response
 
@@ -152,8 +155,7 @@ def write_aerial_monitoring(
     }
     data = {"bootstrapping_number": bootstrapping_number}
     response = requests.post(url, files=files, data=data)
-    with open(output_path, "w") as out_file:
-        json.dump(response.json(), out_file, indent=2)
+    write_response_as_json(output_path, response)
     print_status_code(response)
     return response
 
@@ -173,8 +175,7 @@ def write_population_status_from_mixed_methods(
     }
     response = requests.post(url, files=files)
     print_status_code(response)
-    with open(output_path, "w") as out_file:
-        json.dump(response.json(), out_file, indent=2)
+    write_response_as_json(output_path, response)
 
 
 @cli.command()
@@ -232,8 +233,7 @@ def write_population_status(
             data={"bootstrapping_number": bootstrapping_number},
         )
     print_status_code(response)
-    with open(output_path, "w") as out_file:
-        json.dump(response.json(), out_file, indent=2)
+    write_response_as_json(output_path, response)
 
 
 @cli.command()
