@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - CLI command `write-traps-and-cameras-posterior-summary`.
+- CLI command `write-traps-posterior-summary`.
+
+### Deprecated
+- CLI command `write-posterior-results`; it will be removed in a future release.
 
 ## [2.1.0] - 2026-05-29
 
