@@ -2,7 +2,7 @@ from geci_caller import __version__
 from geci_caller.files_and_buffer_helpers import (
     read_file_as_buffer,
     write_response_content,
-    write_response_as_json,
+    xxwrite_response_as_json,
 )
 
 
@@ -40,7 +40,8 @@ def write_traps_and_cameras_posterior_summary(
     }
     response = requests.post(url, files=files)
     print_status_code(response)
-    write_response_as_json(output_path, response)
+    json_response = response.json()
+    xxwrite_response_as_json(output_path, json_response)
     return response
 
 
@@ -63,7 +64,8 @@ def write_traps_posterior_summary(
     }
     response = requests.post(url, files=files)
     print_status_code(response)
-    write_response_as_json(output_path, response)
+    json_response = response.json()
+    xxwrite_response_as_json(output_path, json_response)
     return response
 
 
@@ -142,7 +144,8 @@ def write_bootstrap_progress_intervals(
     }
     data = {"bootstrapping_number": bootstrapping_number}
     response = requests.post(url, files=files, data=data)
-    write_response_as_json(output_path, response)
+    json_response = response.json()
+    xxwrite_response_as_json(output_path, json_response)
     print_status_code(response)
     return response
 
@@ -180,7 +183,8 @@ def write_aerial_monitoring(
     }
     data = {"bootstrapping_number": bootstrapping_number}
     response = requests.post(url, files=files, data=data)
-    write_response_as_json(output_path, response)
+    json_response = response.json()
+    xxwrite_response_as_json(output_path, json_response)
     print_status_code(response)
     return response
 
@@ -200,7 +204,8 @@ def write_population_status_from_mixed_methods(
     }
     response = requests.post(url, files=files)
     print_status_code(response)
-    write_response_as_json(output_path, response)
+    json_response = response.json()
+    xxwrite_response_as_json(output_path, json_response)
 
 
 @cli.command()
@@ -258,7 +263,8 @@ def write_population_status(
             data={"bootstrapping_number": bootstrapping_number},
         )
     print_status_code(response)
-    write_response_as_json(output_path, response)
+    json_response = response.json()
+    xxwrite_response_as_json(output_path, json_response)
 
 
 @cli.command()
