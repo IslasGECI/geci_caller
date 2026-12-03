@@ -373,6 +373,7 @@ def test_write_traps_posterior_summary():
         "http://islasgeci.org:200/compute_population_summary_of_captures_and_recruitment_model_for_traps"
         in response.url
     )
+    gtt.if_exist_remove(output_path)
 
 
 def test_write_posterior_results():
